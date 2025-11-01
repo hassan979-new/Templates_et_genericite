@@ -1,0 +1,8 @@
+{
+    "files.associations": {
+        "ostream": "cpp",
+        "optional": "cpp",
+        "variant": "cpp"
+    },
+    "C_Cpp.default.cppStandard": "c++20"
+}
