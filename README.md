@@ -162,13 +162,81 @@ Fonction main()
 
 
 ###   Conteneur dynamique générique avec itérateur personnalisé :
-
+- <img width="480" height="504" alt="image" src="https://github.com/user-attachments/assets/fe4a026f-a425-4679-9387-7e21fcb1756d" />
 ###  Matrice générique + opérateurs arithmétiques : 
-
+- <img width="480" height="504" alt="image" src="https://github.com/user-attachments/assets/7cd27857-f38a-4ddf-ab0f-df00c92e3b14" />
 ###  Pile générique sécurisée avec std::unique_ptr :
+##### main() :
+````
+int main()
+{
+    try
+    {
+        cout << "=== Test 1 : Pile d'entiers ===" << endl;
+        Stack<int> s(5);
+        s.push(10);
+        s.push(20);
+        s.push(30);
 
+        cout << "Sommet = " << s.peek() << endl; // 30
+        s.pop();
+        cout << "Sommet après pop = " << s.peek() << endl; // 20
+
+        s.push(40);
+        s.push(50);
+        s.push(60);
+        s.push(70);
+    }
+    catch (const exception &e)
+    {
+        cerr << e.what() << endl;
+    }
+
+    try
+    {
+        cout << "\n=== Test 2 : Initialisation via itérateurs ===" << endl;
+        int arr[] = {1, 2, 3, 4, 5};
+        Stack<int> s2(begin(arr), end(arr));
+        cout << "Sommet = " << s2.peek() << endl;
+        while (!s2.empty())
+        {
+            cout << "Pop : " << s2.peek() << endl;
+            s2.pop();
+        }
+        s2.pop();
+    }
+    catch (const exception &e)
+    {
+        cerr << e.what() << endl;
+    }
+
+    try
+    {
+        cout << "\n=== Test 3 : Pile d'objets lourds ===" << endl;
+        struct BigObject
+        {
+            int id;
+            BigObject(int i = 0) : id(i) { cout << "Création " << id << endl; }
+            ~BigObject() { cout << "Destruction " << id << endl; }
+        };
+
+        Stack<BigObject> objStack(3);
+        objStack.push(BigObject(1));
+        objStack.push(BigObject(2));
+        objStack.push(BigObject(3));
+
+        cout << "Fin du test — aucune fuite mémoire attendue (valgrind = clean)" << endl;
+    }
+    catch (const exception &e)
+    {
+        cerr << e.what() << endl;
+    }
+
+    return 0;
+````
+- <img width="480" height="504" alt="image" src="https://github.com/user-attachments/assets/75045918-2ce4-4069-904f-38bae79c847e" />
 ### Foncteur générique de tri avec contraintes C++20 (concepts) :
-
+- <img width="480" height="504" alt="image" src="https://github.com/user-attachments/assets/ab688873-a43c-4ee3-9bad-7bfcaabcd76e" />
 ## 💡 Concepts Practiced
 
 - Templates génériques et contraintes modernes (concepts)
